@@ -1,0 +1,10 @@
+{
+ "c": {
+  "sensor.coffee_machine_status": {
+   "+": {
+    "lc": 1797608033.624625,
+    "s": "Brewing Coffee"
+   }
+  }
+ }
+}

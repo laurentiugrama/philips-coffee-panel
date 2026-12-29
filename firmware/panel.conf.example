@@ -1,0 +1,44 @@
+# Optional developer pre-seed. The panel normally gets its settings from its setup portal (Wi-Fi CoffeePanel-XXXX)
+# and keeps them in NVS; on the first boot of a build, the values set here fill the settings that are still empty.
+# Copy to panel.conf, fill in, then build and flash:  pio run -t upload
+# panel.conf is git-ignored: it holds secrets, never commit or share it.
+
+# Wi-Fi the panel joins (2.4 GHz)
+WIFI_SSID=
+WIFI_PASSWORD=
+
+# Fixed address on the Wi-Fi (leave NET_IP empty to use DHCP)
+NET_IP=
+NET_MASK=255.255.255.0
+NET_GATEWAY=
+NET_DNS=1.1.1.1
+NET_DNS2=8.8.8.8
+# Name on the network: DHCP hostname and mDNS (<name>.local); empty: coffee-panel-xxxx from the MAC address
+NET_HOSTNAME=
+
+# Home Assistant address as seen from the panel, e.g. http://192.0.2.10:8123 (https:// works too)
+HA_URL=
+# Long-lived access token from a Home Assistant user made for this panel:
+# Profile -> Security -> Long-lived access tokens -> Create token
+HA_TOKEN=
+
+# Direct mode instead of Home Assistant: the machine's ESPHome address and API encryption key (base64)
+DEV_HOST=
+DEV_KEY=
+
+# Time zone, POSIX TZ string (empty: UTC0), e.g. CET-1CEST,M3.5.0,M10.5.0/3
+TZ=
+
+# Password of the web settings (http://<name>.local/), at least 8 characters; empty: OTA_PASSWORD
+WEB_PASSWORD=
+
+# Machine controls (drinks, power, Stop, maintenance done) until the settings say otherwise.
+# 1 or empty: on. 0: the panel only shows the machine's data and sends it no command (a read-only development panel).
+# Any other value (a typo, quotes, a comment on the line) also locks the controls off, with a build warning.
+# CONTROLS=
+
+# Over-the-air update: pio run -t ota (tools/ota_upload.py)
+# OTA_HOST is tried first, OTA_IP when the name does not answer. OTA_PASSWORD: any long random string.
+OTA_HOST=
+OTA_IP=
+OTA_PASSWORD=

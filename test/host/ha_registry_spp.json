@@ -1,0 +1,34 @@
+{
+ "entities": [
+  {
+   "ei": "sensor.brewer_status",
+   "di": "dev_b",
+   "pl": "esphome"
+  },
+  {
+   "ei": "switch.brewer_power",
+   "di": "dev_b",
+   "pl": "esphome"
+  },
+  {
+   "ei": "button.brewer_select_play_pause",
+   "di": "dev_b",
+   "pl": "esphome"
+  },
+  {
+   "ei": "button.brewer_make_espresso",
+   "di": "dev_b",
+   "pl": "esphome"
+  },
+  {
+   "ei": "button.brewer_select_espresso_2x",
+   "di": "dev_b",
+   "pl": "esphome"
+  },
+  {
+   "ei": "button.brewer_make_coffee",
+   "di": "dev_b",
+   "pl": "esphome"
+  }
+ ]
+}

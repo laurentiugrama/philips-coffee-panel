@@ -1,0 +1,37 @@
+menu "Coffee panel"
+    choice PANEL_ROTATION
+        prompt "Landscape rotation"
+        default PANEL_ROTATION_90
+        help
+            The panel is natively 320x480 portrait. Pick the rotation that matches how the board is mounted.
+        config PANEL_ROTATION_90
+            bool "90 degrees"
+        config PANEL_ROTATION_270
+            bool "270 degrees"
+    endchoice
+    choice PANEL_INIT
+        prompt "AXS15231B init sequence"
+        default PANEL_INIT_FACTORY
+        help
+            Factory is the sequence read from the firmware this board shipped with, after a software reset.
+            Minimal is what ESPHome uses for the JC3248W535. The driver default is for other panels.
+        config PANEL_INIT_FACTORY
+            bool "Factory (as shipped on this board)"
+        config PANEL_INIT_MINIMAL
+            bool "Minimal (as ESPHome JC3248W535)"
+        config PANEL_INIT_DRIVER_DEFAULT
+            bool "esp_lcd_axs15231b default"
+    endchoice
+    config PANEL_BOOT_COLOURS
+        bool "Fill the screen red, green and blue at start-up (test)"
+        default n
+    config PANEL_SWAP_BYTES
+        bool "Swap RGB565 byte order"
+        default y
+        help
+            Turn off if red and blue look swapped or colours look noisy on the M0 test screen.
+    config PANEL_BACKLIGHT_DEFAULT
+        int "Backlight at start-up (%)"
+        range 1 100
+        default 70
+endmenu

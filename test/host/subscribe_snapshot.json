@@ -1,0 +1,200 @@
+{
+ "a": {
+  "counter.coffee_panel_americano_total": {
+   "a": {
+    "step": 1
+   },
+   "lc": 1797300000.0,
+   "s": "3"
+  },
+  "counter.coffee_panel_cappuccino_total": {
+   "a": {
+    "step": 1
+   },
+   "lc": 1797300000.0,
+   "s": "25"
+  },
+  "counter.coffee_panel_coffee_total": {
+   "a": {
+    "step": 1
+   },
+   "lc": 1797300000.0,
+   "s": "22"
+  },
+  "counter.coffee_panel_espresso_total": {
+   "a": {
+    "step": 1
+   },
+   "lc": 1797300000.0,
+   "s": "49"
+  },
+  "counter.coffee_panel_hot_water_total": {
+   "a": {
+    "step": 1
+   },
+   "lc": 1797402559.5,
+   "s": "0"
+  },
+  "counter.coffee_panel_latte_macchiato_total": {
+   "a": {
+    "step": 1
+   },
+   "lc": 1797402559.5,
+   "s": "0"
+  },
+  "input_datetime.coffee_panel_aquaclean_last": {
+   "a": {
+    "friendly_name": "AquaClean last",
+    "has_date": true,
+    "has_time": true,
+    "timestamp": 1796421600.0,
+    "year": 2026
+   },
+   "lc": 1797402559.5,
+   "s": "synthetic"
+  },
+  "input_datetime.coffee_panel_descale_last": {
+   "a": {
+    "friendly_name": "Descale last",
+    "has_date": true,
+    "has_time": true,
+    "timestamp": 1797333993.0,
+    "year": 2026
+   },
+   "lc": 1797402559.5,
+   "s": "synthetic"
+  },
+  "input_datetime.coffee_panel_grease_last": {
+   "a": {
+    "friendly_name": "Grease last",
+    "has_date": true,
+    "has_time": true,
+    "timestamp": 1796421600.0,
+    "year": 2026
+   },
+   "lc": 1797402559.5,
+   "s": "synthetic"
+  },
+  "input_number.coffee_panel_aquaclean_cups": {
+   "a": {
+    "max": 100000,
+    "min": 0,
+    "step": 1
+   },
+   "lc": 1797402559.5,
+   "s": "0.0"
+  },
+  "input_number.coffee_panel_grease_cups": {
+   "a": {
+    "max": 100000,
+    "min": 0,
+    "step": 1
+   },
+   "lc": 1797402559.5,
+   "s": "73.0"
+  },
+  "sensor.coffee_machine_status": {
+   "a": {
+    "friendly_name": "Coffee machine Status"
+   },
+   "lc": 1797402000.0,
+   "s": "Off"
+  },
+  "sensor.coffee_panel_americano_month": {
+   "a": {
+    "state_class": "total_increasing"
+   },
+   "lc": 1797402559.5,
+   "s": "3"
+  },
+  "sensor.coffee_panel_americano_today": {
+   "a": {
+    "state_class": "total_increasing"
+   },
+   "lc": 1797402559.5,
+   "s": "0"
+  },
+  "sensor.coffee_panel_cappuccino_month": {
+   "a": {
+    "state_class": "total_increasing"
+   },
+   "lc": 1797402559.5,
+   "s": "25"
+  },
+  "sensor.coffee_panel_cappuccino_today": {
+   "a": {
+    "state_class": "total_increasing"
+   },
+   "lc": 1797402559.5,
+   "s": "0"
+  },
+  "sensor.coffee_panel_coffee_month": {
+   "a": {
+    "state_class": "total_increasing"
+   },
+   "lc": 1797402559.5,
+   "s": "22"
+  },
+  "sensor.coffee_panel_coffee_today": {
+   "a": {
+    "state_class": "total_increasing"
+   },
+   "lc": 1797402559.5,
+   "s": "0"
+  },
+  "sensor.coffee_panel_cups_total": {
+   "a": {
+    "state_class": "total_increasing"
+   },
+   "lc": 1797402559.5,
+   "s": "99.0"
+  },
+  "sensor.coffee_panel_espresso_month": {
+   "a": {
+    "state_class": "total_increasing"
+   },
+   "lc": 1797402559.5,
+   "s": "49"
+  },
+  "sensor.coffee_panel_espresso_today": {
+   "a": {
+    "state_class": "total_increasing"
+   },
+   "lc": 1797402559.5,
+   "s": "0"
+  },
+  "sensor.coffee_panel_hot_water_month": {
+   "a": {
+    "state_class": "total_increasing"
+   },
+   "lc": 1797402559.5,
+   "s": "0"
+  },
+  "sensor.coffee_panel_hot_water_today": {
+   "a": {
+    "state_class": "total_increasing"
+   },
+   "lc": 1797402559.5,
+   "s": "0"
+  },
+  "sensor.coffee_panel_latte_macchiato_month": {
+   "a": {
+    "state_class": "total_increasing"
+   },
+   "lc": 1797402559.5,
+   "s": "unknown"
+  },
+  "sensor.coffee_panel_latte_macchiato_today": {
+   "a": {
+    "state_class": "total_increasing"
+   },
+   "lc": 1797402559.5,
+   "s": "unknown"
+  },
+  "sensor.unrelated_temperature": {
+   "a": {},
+   "lc": 1797402559.5,
+   "s": "21.5"
+  }
+ }
+}

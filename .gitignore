@@ -1,0 +1,13 @@
+.DS_Store
+firmware/.pio/
+firmware/panel.conf
+firmware/main/panel_conf.h
+firmware/main/panel_build.h
+__pycache__/
+*.pyc
+.vscode/
+.superpowers/
+tools/assets/node_modules/
+tools/assets/.cache/
+.claude/
+firmware/main/services/web_assets.c

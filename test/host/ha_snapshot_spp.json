@@ -1,0 +1,34 @@
+{
+ "a": {
+  "sensor.brewer_status": {
+   "s": "Idle",
+   "a": {},
+   "lc": 1797640000.0
+  },
+  "switch.brewer_power": {
+   "s": "on",
+   "a": {},
+   "lc": 1797640000.0
+  },
+  "button.brewer_select_play_pause": {
+   "s": "unknown",
+   "a": {},
+   "lc": 1797640000.0
+  },
+  "button.brewer_make_espresso": {
+   "s": "unknown",
+   "a": {},
+   "lc": 1797640000.0
+  },
+  "button.brewer_select_espresso_2x": {
+   "s": "unknown",
+   "a": {},
+   "lc": 1797640000.0
+  },
+  "button.brewer_make_coffee": {
+   "s": "unknown",
+   "a": {},
+   "lc": 1797640000.0
+  }
+ }
+}

@@ -1,0 +1,72 @@
+{
+ "entity_categories": {
+  "0": "config",
+  "1": "diagnostic"
+ },
+ "entities": [
+  {
+   "ei": "sensor.printer_status",
+   "pl": "esphome",
+   "di": "dev_p"
+  },
+  {
+   "ei": "button.printer_restart",
+   "pl": "esphome",
+   "di": "dev_p"
+  },
+  {
+   "ei": "sensor.outdoor_temperature",
+   "pl": "met"
+  },
+  {
+   "ei": "sensor.barista_status",
+   "pl": "esphome",
+   "di": "dev_m"
+  },
+  {
+   "ei": "switch.barista_power",
+   "pl": "esphome",
+   "di": "dev_m"
+  },
+  {
+   "ei": "button.barista_play_pause",
+   "pl": "esphome",
+   "di": "dev_m"
+  },
+  {
+   "ei": "button.barista_make_espresso",
+   "pl": "esphome",
+   "di": "dev_m"
+  },
+  {
+   "ei": "button.barista_make_coffee",
+   "pl": "esphome",
+   "di": "dev_m"
+  },
+  {
+   "ei": "button.barista_make_cappuccino",
+   "pl": "esphome",
+   "di": "dev_m"
+  },
+  {
+   "ei": "button.barista_make_hot_water",
+   "pl": "esphome",
+   "di": "dev_m"
+  },
+  {
+   "ei": "sensor.barista_water_level",
+   "pl": "esphome",
+   "di": "dev_m"
+  },
+  {
+   "ei": "button.barista_select_double_espresso",
+   "pl": "esphome",
+   "di": "dev_m",
+   "en": "Double espresso"
+  },
+  {
+   "ei": "counter.coffee_panel_espresso_total",
+   "pl": "counter"
+  }
+ ]
+}

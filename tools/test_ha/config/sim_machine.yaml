@@ -1,0 +1,258 @@
+# Simulated machine with the object ids of the ESPHome component. Nothing here is real hardware.
+# Change the brew time: input_number.philips_coffee_sim_brew_seconds.
+input_select:
+  philips_coffee_status_sim:
+    name: Philips coffee status sim
+    options:
+      - "Idle"
+      - "Off"
+      - "Preparing"
+      - "Cleaning"
+      - "Brewing Espresso"
+      - "Brewing 2x Espresso"
+      - "Brewing Coffee"
+      - "Brewing 2x Coffee"
+      - "Brewing Americano"
+      - "Brewing 2x Americano"
+      - "Brewing Cappuccino"
+      - "Brewing Latte Macchiato"
+      - "Making Hot Water"
+      - "Espresso selected"
+      - "2x Espresso selected"
+      - "Coffee selected"
+      - "2x Coffee selected"
+      - "Americano selected"
+      - "2x Americano selected"
+      - "Cappuccino selected"
+      - "Latte Macchiato selected"
+      - "Hot water selected"
+      - "Water empty"
+      - "Waste container warning"
+      - "Error"
+
+# Turn on to make the simulated status sensor unavailable.
+input_boolean:
+  philips_coffee_sim_offline:
+    name: Philips coffee sim offline
+    initial: false
+
+input_number:
+  philips_coffee_sim_brew_seconds:
+    name: Philips coffee sim brew seconds
+    min: 1
+    max: 600
+    step: 1
+    mode: box
+    initial: 15
+
+script:
+  philips_coffee_sim_brew:
+    alias: Philips coffee sim brew
+    mode: restart
+    fields:
+      status:
+        required: true
+    sequence:
+      - action: input_select.select_option
+        target:
+          entity_id: input_select.philips_coffee_status_sim
+        data:
+          option: "{{ status }}"
+      - delay:
+          seconds: "{{ states('input_number.philips_coffee_sim_brew_seconds') | int(15) }}"
+      - action: input_select.select_option
+        target:
+          entity_id: input_select.philips_coffee_status_sim
+        data:
+          option: Idle
+  philips_coffee_sim_set:
+    alias: Philips coffee sim set status
+    mode: restart
+    fields:
+      status:
+        required: true
+      next_status:
+        required: false
+    sequence:
+      - action: script.turn_off
+        target:
+          entity_id: script.philips_coffee_sim_brew
+      - action: input_select.select_option
+        target:
+          entity_id: input_select.philips_coffee_status_sim
+        data:
+          option: "{{ status }}"
+      - if:
+          - condition: template
+            value_template: "{{ next_status is defined }}"
+        then:
+          - delay:
+              seconds: 3
+          - action: input_select.select_option
+            target:
+              entity_id: input_select.philips_coffee_status_sim
+            data:
+              option: "{{ next_status }}"
+
+template:
+  - sensor:
+      - name: Philips coffee status
+        unique_id: philips_coffee_status
+        default_entity_id: sensor.philips_coffee_status
+        availability: "{{ is_state('input_boolean.philips_coffee_sim_offline', 'off') }}"
+        state: "{{ states('input_select.philips_coffee_status_sim') }}"
+
+  - button:
+      - name: Philips coffee make espresso
+        unique_id: philips_coffee_make_espresso
+        default_entity_id: button.philips_coffee_make_espresso
+        press:
+          - action: script.turn_on
+            target:
+              entity_id: script.philips_coffee_sim_brew
+            data:
+              variables:
+                status: "Brewing Espresso"
+      - name: Philips coffee make coffee
+        unique_id: philips_coffee_make_coffee
+        default_entity_id: button.philips_coffee_make_coffee
+        press:
+          - action: script.turn_on
+            target:
+              entity_id: script.philips_coffee_sim_brew
+            data:
+              variables:
+                status: "Brewing Coffee"
+      - name: Philips coffee make cappuccino
+        unique_id: philips_coffee_make_cappuccino
+        default_entity_id: button.philips_coffee_make_cappuccino
+        press:
+          - action: script.turn_on
+            target:
+              entity_id: script.philips_coffee_sim_brew
+            data:
+              variables:
+                status: "Brewing Cappuccino"
+      - name: Philips coffee select espresso
+        unique_id: philips_coffee_select_espresso
+        default_entity_id: button.philips_coffee_select_espresso
+        press:
+          - action: script.turn_on
+            target:
+              entity_id: script.philips_coffee_sim_set
+            data:
+              variables:
+                status: "Espresso selected"
+      - name: Philips coffee select 2x espresso
+        unique_id: philips_coffee_select_espresso_2x
+        default_entity_id: button.philips_coffee_select_espresso_2x
+        press:
+          - action: script.turn_on
+            target:
+              entity_id: script.philips_coffee_sim_set
+            data:
+              variables:
+                status: "2x Espresso selected"
+      - name: Philips coffee select coffee
+        unique_id: philips_coffee_select_coffee
+        default_entity_id: button.philips_coffee_select_coffee
+        press:
+          - action: script.turn_on
+            target:
+              entity_id: script.philips_coffee_sim_set
+            data:
+              variables:
+                status: "Coffee selected"
+      - name: Philips coffee select 2x coffee
+        unique_id: philips_coffee_select_coffee_2x
+        default_entity_id: button.philips_coffee_select_coffee_2x
+        press:
+          - action: script.turn_on
+            target:
+              entity_id: script.philips_coffee_sim_set
+            data:
+              variables:
+                status: "2x Coffee selected"
+      - name: Philips coffee select cappuccino
+        unique_id: philips_coffee_select_cappuccino
+        default_entity_id: button.philips_coffee_select_cappuccino
+        press:
+          - action: script.turn_on
+            target:
+              entity_id: script.philips_coffee_sim_set
+            data:
+              variables:
+                status: "Cappuccino selected"
+      - name: Philips coffee select hot water
+        unique_id: philips_coffee_select_hot_water
+        default_entity_id: button.philips_coffee_select_hot_water
+        press:
+          - action: script.turn_on
+            target:
+              entity_id: script.philips_coffee_sim_set
+            data:
+              variables:
+                status: "Hot water selected"
+      - name: Philips coffee play pause
+        unique_id: philips_coffee_play_pause
+        default_entity_id: button.philips_coffee_play_pause
+        press:
+          - variables:
+              s: "{{ states('input_select.philips_coffee_status_sim') }}"
+          - choose:
+              - conditions: "{{ s.startswith('Brewing ') or s == 'Making Hot Water' }}"
+                sequence:
+                  - action: script.turn_on
+                    target:
+                      entity_id: script.philips_coffee_sim_set
+                    data:
+                      variables:
+                        status: "Idle"
+              - conditions: "{{ s.endswith(' selected') }}"
+                sequence:
+                  - action: script.turn_on
+                    target:
+                      entity_id: script.philips_coffee_sim_brew
+                    data:
+                      variables:
+                        status: "{{ 'Making Hot Water' if s == 'Hot water selected' else 'Brewing ' ~ s[:-9] }}"
+
+  - switch:
+      - name: Philips coffee power
+        unique_id: philips_coffee_power
+        default_entity_id: switch.philips_coffee_power
+        state: "{{ states('input_select.philips_coffee_status_sim') != 'Off' }}"
+        turn_on:
+          - action: script.turn_on
+            target:
+              entity_id: script.philips_coffee_sim_set
+            data:
+              variables:
+                status: "Preparing"
+                next_status: "Idle"
+        turn_off:
+          - action: script.turn_on
+            target:
+              entity_id: script.philips_coffee_sim_set
+            data:
+              variables:
+                status: "Cleaning"
+                next_status: "Off"
+      - name: Philips coffee power no clean
+        unique_id: philips_coffee_power_no_clean
+        default_entity_id: switch.philips_coffee_power_no_clean
+        state: "{{ states('input_select.philips_coffee_status_sim') != 'Off' }}"
+        turn_on:
+          - action: script.turn_on
+            target:
+              entity_id: script.philips_coffee_sim_set
+            data:
+              variables:
+                status: "Idle"
+        turn_off:
+          - action: script.turn_on
+            target:
+              entity_id: script.philips_coffee_sim_set
+            data:
+              variables:
+                status: "Off"

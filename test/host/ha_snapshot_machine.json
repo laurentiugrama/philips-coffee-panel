@@ -1,0 +1,49 @@
+{
+ "a": {
+  "sensor.barista_status": {
+   "s": "Idle",
+   "a": {},
+   "lc": 1797640000.0
+  },
+  "switch.barista_power": {
+   "s": "on",
+   "a": {},
+   "lc": 1797640000.0
+  },
+  "button.barista_play_pause": {
+   "s": "unknown",
+   "a": {},
+   "lc": 1797640000.0
+  },
+  "button.barista_make_espresso": {
+   "s": "unknown",
+   "a": {},
+   "lc": 1797640000.0
+  },
+  "button.barista_make_coffee": {
+   "s": "unknown",
+   "a": {},
+   "lc": 1797640000.0
+  },
+  "button.barista_make_cappuccino": {
+   "s": "unknown",
+   "a": {},
+   "lc": 1797640000.0
+  },
+  "button.barista_make_hot_water": {
+   "s": "unknown",
+   "a": {},
+   "lc": 1797640000.0
+  },
+  "button.barista_select_double_espresso": {
+   "s": "unknown",
+   "a": {},
+   "lc": 1797640000.0
+  },
+  "sensor.printer_status": {
+   "s": "Ready",
+   "a": {},
+   "lc": 1797640000.0
+  }
+ }
+}

@@ -1,0 +1,14 @@
+build/
+managed_components/
+sdkconfig
+sdkconfig.old
+
+# Secrets: Wi-Fi and Home Assistant token
+panel.conf
+main/panel_conf.h
+# PlatformIO
+.pio/
+# each build sent over Wi-Fi, to read crash addresses (tools/ota_upload.py)
+elf/
+sdkconfig.*
+!sdkconfig.defaults

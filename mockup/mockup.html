@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+:root{--amber:#FFB547;--green:#8BE3B0;--red:#FF6B6B;--esp:#E0A458;--caf:#B9804F;--cap:#EADBC4;--apa:#7FB7D9}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#1b1714;font-family:Inter,"SF Pro Display",system-ui,sans-serif;color:#f5efe8;padding:28px;width:1056px}
+.sheet{display:grid;grid-template-columns:480px 480px;gap:46px 40px}
+.cap{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.45);margin:0 0 18px 2px}
+.bezel{padding:0;border-radius:6px;box-shadow:0 0 0 10px #050505,0 0 0 11px #2a2a2a,0 24px 50px rgba(0,0,0,.6)}
+.scr{position:relative;width:480px;height:320px;overflow:hidden;border-radius:2px;
+ background:radial-gradient(420px 260px at 6% -10%,rgba(198,122,54,.38),transparent 62%),radial-gradient(360px 240px at 100% 0%,rgba(132,78,42,.40),transparent 60%),radial-gradient(400px 260px at 55% 115%,rgba(255,170,80,.12),transparent 62%),#0d0a08}
+.glass{background:linear-gradient(145deg,rgba(255,255,255,.085),rgba(255,255,255,.025));border:1px solid rgba(255,255,255,.10);box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
+.mut{color:rgba(255,255,255,.5)}
+.up{font-size:8.5px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.5)}
+/* header */
+.hdr{position:absolute;left:12px;right:12px;top:10px;height:46px;display:flex;align-items:center;gap:10px}
+.dot{width:9px;height:9px;border-radius:50%;flex:0 0 auto}
+.st{font-size:27px;font-weight:300;letter-spacing:-.04em;line-height:1}
+.sub{font-size:10.5px;color:rgba(255,255,255,.58);margin-top:3px}
+.sub b{color:#fff;font-weight:500}
+.right{margin-left:auto;display:flex;align-items:center;gap:10px}
+.clock{font-size:13px;color:rgba(255,255,255,.6);font-variant-numeric:tabular-nums}
+.pw{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(139,227,176,.16);border:1px solid rgba(139,227,176,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 0 18px rgba(139,227,176,.28)}
+.pages{display:flex;gap:4px;margin-right:2px}.pages i{width:5px;height:5px;border-radius:3px;background:rgba(255,255,255,.22)}.pages i.on{width:14px;background:var(--amber)}
+/* tiles */
+.tiles{position:absolute;left:12px;right:12px;top:64px;height:176px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.tile{position:relative;border-radius:18px;overflow:hidden;padding:10px 10px 9px;display:flex;flex-direction:column}
+.halo{position:absolute;left:50%;top:-18px;width:120px;height:110px;transform:translateX(-50%);border-radius:50%;filter:blur(18px);opacity:.30}
+.ico{position:relative;height:62px;display:grid;place-items:center;margin-top:2px}
+.ico svg{width:54px;height:54px}
+.x2{position:absolute;top:8px;right:8px;padding:3px 8px;border-radius:999px;font-size:10.5px;font-weight:600;background:rgba(20,15,11,.4);border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+.nm{position:relative;font-size:13px;font-weight:600;letter-spacing:-.01em;margin-top:4px}
+.row{position:relative;display:flex;align-items:flex-end;justify-content:space-between;margin-top:3px}
+.cnt{font-size:30px;font-weight:300;letter-spacing:-.05em;line-height:.95}
+.lbl{font-size:9.5px;color:rgba(255,255,255,.55);text-align:right;line-height:1.35}
+.lbl b{color:#fff;font-weight:500}
+.bar{position:relative;height:4px;border-radius:2px;background:rgba(255,255,255,.08);margin-top:auto;overflow:hidden}
+.bar span{display:block;height:100%;border-radius:2px}
+/* bottom strip */
+.strip{position:absolute;left:12px;right:12px;bottom:10px;height:62px;display:grid;grid-template-columns:1.35fr 1fr;gap:8px}
+.card{border-radius:16px;padding:9px 12px;display:flex;align-items:center}
+.kp{flex:1}.kp .v{font-size:19px;font-weight:500;letter-spacing:-.02em;margin-top:1px}.kp .v small{font-size:9.5px;font-weight:400;color:rgba(255,255,255,.5);margin-left:2px}
+.sep{width:1px;align-self:stretch;background:rgba(255,255,255,.08);margin:2px 10px}
+/* modal */
+.dim{position:absolute;inset:0;background:rgba(8,6,5,.62);backdrop-filter:blur(6px)}
+.modal{position:absolute;left:70px;right:70px;top:48px;height:224px;border-radius:24px;padding:18px 20px;text-align:center;background:linear-gradient(160deg,rgba(60,44,32,.95),rgba(24,18,14,.97));border:1px solid rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 30px 60px rgba(0,0,0,.6)}
+.btns{position:absolute;left:16px;right:16px;bottom:16px;display:grid;grid-template-columns:1fr 1.35fr;gap:10px}
+.btn{height:46px;border-radius:14px;display:grid;place-items:center;font-size:14px;font-weight:600}
+.ghost{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);color:rgba(255,255,255,.8)}
+.prim{background:var(--amber);color:#1d1307;box-shadow:0 6px 22px rgba(255,181,71,.45)}
+/* brewing */
+.ringwrap{position:absolute;left:28px;top:56px;width:200px;height:200px;display:grid;place-items:center}
+.steam{position:absolute;left:50%;top:44px;width:60px;height:40px;transform:translateX(-50%)}
+.steam span{position:absolute;bottom:0;width:6px;height:26px;border-radius:50%;background:rgba(255,255,255,.5);filter:blur(4px)}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;font-size:11px;font-weight:600;color:#1d1307;background:var(--amber);box-shadow:0 4px 18px rgba(255,181,71,.45)}
+/* stats/service */
+.tabs{display:flex;gap:4px}
+.tab{padding:5px 10px;border-radius:999px;font-size:10.5px;font-weight:500;color:rgba(255,255,255,.7);background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
+.tab.on{color:var(--amber);font-weight:600;background:rgba(255,181,71,.18);border-color:rgba(255,181,71,.55)}
+.legend{display:flex;gap:10px;font-size:9.5px;color:rgba(255,255,255,.6)}.legend i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:4px;vertical-align:0}
+</style></head><body>
+<div class="sheet">
+
+<!-- 1. HOME -->
+<div><div class="cap">1 · Home — tap a drink</div><div class="bezel"><div class="scr" id="home">
+  <div class="hdr">
+    <span class="dot" style="background:var(--green);box-shadow:0 0 12px var(--green)"></span>
+    <div><div class="st">Ready</div><div class="sub">Last drink: <b>coffee</b> · 12 min ago</div></div>
+    <div class="right"><div class="pages"><i class="on"></i><i></i><i></i></div><span class="clock">08:42</span>
+      <div class="pw"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8BE3B0" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v8"/><path d="M6.3 6.8a8 8 0 1 0 11.4 0"/></svg></div></div>
+  </div>
+  <div class="tiles">
+    <div class="tile glass"><div class="halo" style="background:var(--esp)"></div><span class="x2">2×</span>
+      <div class="ico" style="color:var(--esp)">ESP</div><div class="nm">Espresso</div>
+      <div class="row"><span class="cnt">0</span><span class="lbl">today<br>month <b>41</b></span></div>
+      <div class="bar"><span style="width:57%;background:linear-gradient(90deg,#E0A45899,#E0A458)"></span></div></div>
+    <div class="tile glass"><div class="halo" style="background:var(--caf)"></div><span class="x2">2×</span>
+      <div class="ico" style="color:var(--caf)">CAF</div><div class="nm">Coffee</div>
+      <div class="row"><span class="cnt">2</span><span class="lbl">today<br>month <b>16</b></span></div>
+      <div class="bar"><span style="width:22%;background:linear-gradient(90deg,#B9804F99,#B9804F)"></span></div></div>
+    <div class="tile glass"><div class="halo" style="background:var(--cap)"></div>
+      <div class="ico" style="color:var(--cap)">CAP</div><div class="nm">Cappuccino</div>
+      <div class="row"><span class="cnt">1</span><span class="lbl">today<br>month <b>15</b></span></div>
+      <div class="bar"><span style="width:21%;background:linear-gradient(90deg,#EADBC499,#EADBC4)"></span></div></div>
+    <div class="tile glass"><div class="halo" style="background:var(--apa)"></div>
+      <div class="ico" style="color:var(--apa)">APA</div><div class="nm">Hot water</div>
+      <div class="row"><span class="cnt">0</span><span class="lbl">today<br>month <b>0</b></span></div>
+      <div class="bar"><span style="width:2%;background:var(--apa)"></span></div></div>
+  </div>
+  <div class="strip">
+    <div class="card glass">
+      <div class="kp"><div class="up">Today</div><div class="v">3<small>cups</small></div></div><div class="sep"></div>
+      <div class="kp"><div class="up">Month</div><div class="v">72<small>cups</small></div></div><div class="sep"></div>
+      <div class="kp"><div class="up">Avg</div><div class="v">4.8<small>/day</small></div></div>
+    </div>
+    <div class="card glass" style="gap:10px">
+      <svg width="40" height="40" viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="4"/><circle cx="20" cy="20" r="16" fill="none" stroke="#8BE3B0" stroke-width="4" stroke-linecap="round" stroke-dasharray="65 101" transform="rotate(-90 20 20)" style="filter:drop-shadow(0 0 4px #8BE3B088)"/><text x="20" y="24" text-anchor="middle" font-size="10" fill="#fff" font-family="Inter,system-ui">65%</text></svg>
+      <div style="min-width:0"><div class="up">Next service</div><div style="font-size:12px;font-weight:600;margin-top:2px;white-space:nowrap">Brew group grease</div><div style="font-size:10.5px;color:var(--green)">in 39 days</div></div>
+    </div>
+  </div>
+</div></div></div>
+
+<!-- 2. CONFIRM -->
+<div><div class="cap">2 · Confirmation</div><div class="bezel"><div class="scr" id="confirm">
+  <div class="dim"></div>
+  <div class="modal">
+    <div style="position:relative;width:64px;height:64px;margin:0 auto;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle,rgba(224,164,88,.28),transparent 70%);color:var(--esp)">ESP</div>
+    <div style="font-size:21px;font-weight:500;letter-spacing:-.02em;margin-top:6px">Is the cup in place?</div>
+    <div style="font-size:12px;color:rgba(255,255,255,.6);margin-top:4px">Making <b style="color:#fff;font-weight:600">2× espresso</b> · 2 cups</div>
+    <div class="btns"><div class="btn ghost">Cancel</div><div class="btn prim">Make it</div></div>
+  </div>
+</div></div></div>
+
+<!-- 3. BREWING -->
+<div><div class="cap">3 · Brewing</div><div class="bezel"><div class="scr">
+  <div class="hdr">
+    <span class="dot" style="background:var(--amber);box-shadow:0 0 12px var(--amber)"></span>
+    <div><div class="st">2× espresso…</div><div class="sub">Started 08:43 · don't remove the cup</div></div>
+    <div class="right"><span class="clock">08:43</span></div>
+  </div>
+  <div class="ringwrap">
+    <svg width="200" height="200" viewBox="0 0 200 200" style="position:absolute;inset:0"><circle cx="100" cy="100" r="84" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="10"/><circle cx="100" cy="100" r="84" fill="none" stroke="#FFB547" stroke-width="10" stroke-linecap="round" stroke-dasharray="320 528" transform="rotate(-90 100 100)" style="filter:drop-shadow(0 0 10px #FFB547aa)"/></svg>
+    <div style="position:absolute;inset:34px;border-radius:50%;background:radial-gradient(circle,rgba(224,164,88,.22),transparent 70%)"></div>
+    <div class="steam"><span style="left:14px"></span><span style="left:27px;height:32px"></span><span style="left:40px"></span></div>
+    <div style="color:var(--esp);margin-top:22px" class="big">ESPBIG</div>
+  </div>
+  <div style="position:absolute;left:252px;right:16px;top:74px">
+    <span class="chip"><span style="width:6px;height:6px;border-radius:50%;background:#1d1307"></span>brewing</span>
+    <div style="font-size:44px;font-weight:250;letter-spacing:-.05em;margin-top:14px;line-height:1">0:24</div>
+    <div style="font-size:11px;color:rgba(255,255,255,.5);margin-top:4px">of ~0:40 usual</div>
+    <div style="font-size:11px;color:rgba(255,255,255,.6);margin-top:14px">Espresso today: <b style="color:#fff">0 → 2</b></div>
+  </div>
+  <div style="position:absolute;left:252px;right:16px;bottom:16px" class="btn ghost">Stop</div>
+</div></div></div>
+
+<!-- 4. STATS + SERVICE -->
+<div><div class="cap">4 · Stats &amp; maintenance (swipe)</div><div class="bezel"><div class="scr">
+  <div style="position:absolute;left:12px;right:12px;top:10px;display:flex;align-items:center;gap:8px">
+    <div style="font-size:17px;font-weight:500;letter-spacing:-.02em">Consumption</div>
+    <div class="tabs" style="margin-left:auto"><span class="tab on">7 days</span><span class="tab">30 days</span><span class="tab">12 mo</span></div>
+    <div class="pages" style="margin-left:6px"><i></i><i class="on"></i><i></i></div>
+  </div>
+  <div class="glass" style="position:absolute;left:12px;top:44px;width:276px;bottom:10px;border-radius:16px;padding:10px 12px">
+    <div class="legend"><span><i style="background:var(--esp)"></i>Espresso</span><span><i style="background:var(--caf)"></i>Coffee</span><span><i style="background:var(--cap)"></i>Cappuccino</span><span><i style="background:var(--apa)"></i>Water</span></div>
+    <svg id="chart" width="252" height="216" style="margin-top:6px"></svg>
+  </div>
+  <div style="position:absolute;left:298px;right:12px;top:44px;bottom:10px;display:grid;grid-template-rows:repeat(3,1fr);gap:6px" id="svc"></div>
+</div></div></div>
+
+</div>
+<script>
+const ICON={
+ESP:'<path d="M15 24h17v4a8.5 8.5 0 0 1-17 0z"/><path d="M32 26h2.5a3 3 0 0 1 0 6H31"/><path d="M11 40h26"/><path d="M19 17c0-2 2-2 2-4M25 17c0-2 2-2 2-4" opacity=".7"/>',
+CAF:'<path d="M14 18h18v13a9 9 0 0 1-18 0z"/><path d="M32 21h2.5a3.5 3.5 0 0 1 0 7H32"/><path d="M10 44h26"/><path d="M18 13c-1.5-2 1.5-3 0-5M23 13c-1.5-2 1.5-3 0-5M28 13c-1.5-2 1.5-3 0-5" opacity=".7"/>',
+CAP:'<path d="M12 24h22v4a11 11 0 0 1-22 0z"/><path d="M34 26h2.5a3.5 3.5 0 0 1 0 7H32"/><path d="M12 24c0-5 4-8 11-8s11 3 11 8" fill="currentColor" fill-opacity=".25"/><path d="M8 43h30"/>',
+APA:'<path d="M14 25h18v5a9 9 0 0 1-18 0z"/><path d="M32 27h2.5a3.5 3.5 0 0 1 0 7H31"/><path d="M10 43h26"/><path d="M23 6c-3 4.5-5 7-5 9.5a5 5 0 0 0 10 0C28 13 26 10.5 23 6z" fill="currentColor" fill-opacity=".25"/>'};
+const svg=(k,s)=>`<svg width="${s}" height="${s}" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="${s>80?1.8:2.2}" stroke-linecap="round" stroke-linejoin="round" style="position:relative;filter:drop-shadow(0 0 8px currentColor)">${ICON[k]}</svg>`;
+document.querySelectorAll('.ico,.modal div,.big').forEach(e=>{const t=e.childNodes.length===1&&e.firstChild.nodeType===3?e.textContent.trim():'';
+ if(ICON[t])e.innerHTML=svg(t,e.closest('.modal')?44:54); if(t==='ESPBIG')e.innerHTML=svg('ESP',96);});
+// 7-day stacked chart, Dec 9-15 from recorder history
+const D=[['09',5,1,2,0],['10',7,1,1,0],['11',4,1,2,0],['12',3,1,1,0],['13',6,2,1,0],['14',5,0,1,0],['15',0,2,1,0]];
+const C=['#E0A458','#B9804F','#EADBC4','#7FB7D9'];const ch=document.getElementById('chart');
+const W=252,H=216,b=20,tp=6,max=10,step=(W-24)/7,bw=18;let g='';
+[0,5,10].forEach(v=>{const y=H-b-(H-b-tp)*v/max;g+=`<line x1="20" x2="${W}" y1="${y}" y2="${y}" stroke="rgba(255,255,255,.07)" stroke-dasharray="3 3"/><text x="0" y="${y+3}" font-size="9" fill="rgba(255,255,255,.4)">${v}</text>`});
+D.forEach((d,i)=>{let y=H-b;const x=24+i*step+(step-bw)/2;const segs=d.slice(1).map((v,j)=>[v,j]).filter(s=>s[0]>0);
+ segs.forEach(([v,j],n)=>{const h=(H-b-tp)*v/max;y-=h;const last=n===segs.length-1;g+=last?`<path d="M${x} ${y+h}V${y+5}q0-5 5-5h${bw-10}q5 0 5 5V${y+h}z" fill="${C[j]}"/>`:`<rect x="${x}" y="${y}" width="${bw}" height="${h-1}" fill="${C[j]}"/>`});
+ const tot=d.slice(1).reduce((a,c)=>a+c,0);g+=`<text x="${x+bw/2}" y="${y-4}" text-anchor="middle" font-size="9" fill="rgba(255,255,255,.75)">${tot}</text>`;
+ g+=`<text x="${x+bw/2}" y="${H-5}" text-anchor="middle" font-size="9" fill="${i===6?'#FFB547':'rgba(255,255,255,.45)'}">${i===6?'Today':+d[0]}</text>`});
+ch.innerHTML=g;
+// service rings
+const S=[['Brew group grease','in 39 days','21 days ago · 101 cups',35,'#8BE3B0','M'],['AquaClean filter','soon · 14 days','76 days ago · 380 / 600',84,'#FFB547','F'],['Descaling','when light is on','2 months ago',0,'rgba(255,255,255,.45)','D']];
+document.getElementById('svc').innerHTML=S.map(([n,s,d,p,c])=>{const r=15,Cc=2*Math.PI*r;return `<div class="glass" style="border-radius:14px;padding:8px 10px;display:flex;align-items:center;gap:10px"><svg width="40" height="40" viewBox="0 0 40 40" style="flex:0 0 auto"><circle cx="20" cy="20" r="${r}" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="4" ${p?'':'stroke-dasharray="2 4"'}/><circle cx="20" cy="20" r="${r}" fill="none" stroke="${c}" stroke-width="4" stroke-linecap="round" stroke-dasharray="${p/100*Cc} ${Cc}" transform="rotate(-90 20 20)" style="filter:drop-shadow(0 0 4px ${c})"/></svg><div style="min-width:0"><div style="font-size:11.5px;font-weight:600;white-space:nowrap">${n}</div><div style="font-size:10.5px;font-weight:500;color:${c}">${s}</div><div style="font-size:9px;color:rgba(255,255,255,.42);white-space:nowrap">${d}</div></div></div>`}).join('');
+// confirm screen: blurred copy of home behind the modal
+const c=document.getElementById('confirm');const bg=document.getElementById('home').cloneNode(true);bg.removeAttribute('id');bg.style.cssText='position:absolute;inset:0;filter:blur(2px)';c.prepend(bg);
+</script>
+</body></html>

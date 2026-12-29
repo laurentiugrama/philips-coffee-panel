@@ -1,0 +1,5 @@
+# Pinned: server.py uses aioesphomeapi internals (api_pb2, api_options_pb2, object_id).
+aioesphomeapi==46.35.1
+noiseprotocol==0.3.1
+protobuf==7.37.1
+cryptography==51.0.1

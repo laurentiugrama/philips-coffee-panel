@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Coffee panel setup</title>
+<style>
+body{font:16px/1.4 system-ui,sans-serif;margin:0;background:#1b1714;color:#f3ece4}
+main{max-width:420px;margin:0 auto;padding:16px}
+h1{font-size:22px;margin:8px 0 4px}h2{font-size:18px;margin:0 0 12px}
+.card{background:#2a241f;border-radius:12px;padding:16px;margin:12px 0}
+label{display:block;margin:12px 0 4px;color:#cbbfb3;font-size:14px}
+input,select,button{font:inherit;width:100%;box-sizing:border-box;padding:10px;border-radius:8px;border:1px solid #4a4038;background:#15110e;color:inherit}
+button{background:#c8874a;border:0;color:#1b1714;font-weight:600;margin-top:16px;cursor:pointer}
+button.ghost{background:transparent;color:#c8874a;border:1px solid #c8874a}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.nets{max-height:220px;overflow:auto}.net{display:flex;justify-content:space-between;padding:10px;border-bottom:1px solid #3a322b;cursor:pointer}
+.net:hover{background:#3a322b}.muted{color:#9d9186;font-size:14px}.err{color:#ff8a7a;min-height:1.4em;margin-top:8px}
+.hide{display:none}.steps{color:#9d9186;font-size:14px}
+</style></head><body><main>
+<h1>Coffee panel setup</h1><p class="steps" id="steps">Step 1 of 4</p>
+<form id="f" onsubmit="return false">
+<section class="card" data-step="1"><h2>Wi-Fi</h2>
+<div class="nets" id="nets"><p class="muted">Looking for networks…</p></div>
+<button type="button" class="ghost" onclick="scan()">Search again</button>
+<label for="wifi_ssid">Network name</label><input id="wifi_ssid" name="wifi_ssid" maxlength="32" autocomplete="off" required>
+<label for="wifi_pass">Password</label><input id="wifi_pass" name="wifi_pass" type="password" maxlength="64" autocomplete="off">
+<p class="muted">2.4 GHz networks only.</p></section>
+<section class="card hide" id="cur"><h2>Web settings password</h2>
+<p class="muted">This panel is set up already: only its Wi-Fi changes here, every other setting is kept. Enter the password of its web settings.</p>
+<label for="cur_pass">Password</label><input id="cur_pass" type="password" maxlength="32" autocomplete="current-password"></section>
+<section class="card hide" data-step="2"><h2>How the panel reaches the machine</h2>
+<label><input type="radio" name="mode" value="1" checked style="width:auto"> Through Home Assistant</label>
+<label><input type="radio" name="mode" value="2" style="width:auto"> Directly (ESPHome API of the machine)</label></section>
+<section class="card hide" data-step="3"><div id="m1"><h2>Home Assistant</h2>
+<label for="ha_url">Address</label><input id="ha_url" name="ha_url" maxlength="159" placeholder="http://homeassistant.local:8123" inputmode="url">
+<label for="ha_token">Long-lived access token</label><input id="ha_token" name="ha_token" type="password" maxlength="255" autocomplete="off">
+<p class="muted">Home Assistant: your profile, Security, Long-lived access tokens, Create token.</p></div>
+<div id="m2" class="hide"><h2>Coffee machine</h2>
+<label for="dev_host">Machine address</label><input id="dev_host" name="dev_host" maxlength="63" placeholder="coffee-machine.local">
+<label for="dev_key">API encryption key</label><input id="dev_key" name="dev_key" type="password" maxlength="47" autocomplete="off" placeholder="empty if the device has none"></div></section>
+<section class="card hide" data-step="4"><h2>Settings password</h2>
+<p class="muted">Protects the web settings at http://&lt;panel&gt;.local/ later. At least 8 characters.</p>
+<label for="web_pass">Password</label><input id="web_pass" name="web_pass" type="password" minlength="8" maxlength="32" autocomplete="new-password">
+<label for="web_pass2">Repeat</label><input id="web_pass2" type="password" maxlength="32" autocomplete="new-password"></section>
+<section class="card hide" data-step="5"><h2 id="done">Saving…</h2><p class="muted" id="donetxt"></p></section>
+<p class="err" id="err"></p>
+<div class="row" id="nav"><button type="button" class="ghost" id="back" onclick="go(-1)">Back</button><button type="button" id="next" onclick="go(1)">Next</button></div>
+</form></main>
+<script>
+var step=1,reopen=false,$=function(i){return document.getElementById(i)};
+function mode(){return document.querySelector('input[name=mode]:checked').value}
+function esc(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML}
+function scan(){$('nets').innerHTML='<p class="muted">Looking for networks…</p>';
+fetch('/api/scan').then(function(r){return r.json()}).then(function(l){
+$('nets').innerHTML=l.length?'':'<p class="muted">No network found: type its name below.</p>';
+l.forEach(function(n){var d=document.createElement('div');d.className='net';
+d.innerHTML='<span>'+esc(n.ssid)+'</span><span class="muted">'+(n.lock?'locked · ':'')+n.rssi+' dBm</span>';
+d.onclick=function(){$('wifi_ssid').value=n.ssid;$('wifi_pass').focus()};$('nets').appendChild(d)})
+}).catch(function(){$('nets').innerHTML='<p class="muted">Search failed: type the name below.</p>'})}
+function check(){var e='';
+if(step==1&&!$('wifi_ssid').value)e='Choose or type the Wi-Fi name.';
+if(step==1&&reopen&&!$('cur_pass').value)e='Enter the web settings password.';
+if(step==3&&mode()=='1'&&(!/^(https?|wss?):\/\//.test($('ha_url').value)||!$('ha_token').value))e='Enter the address (http://…) and the token.';
+if(step==3&&mode()=='2'&&!$('dev_host').value)e='Enter the machine address.';
+if(step==4&&$('web_pass').value.length<8)e='The password needs at least 8 characters.';
+if(step==4&&$('web_pass').value!=$('web_pass2').value)e='The passwords differ.';
+$('err').textContent=e;return!e}
+function show(){document.querySelectorAll('[data-step]').forEach(function(s){s.classList.toggle('hide',s.dataset.step!=step)});
+$('m1').classList.toggle('hide',mode()!='1');$('m2').classList.toggle('hide',mode()!='2');
+$('cur').classList.toggle('hide',!reopen||step!=1);
+$('steps').textContent=reopen?(step<5?'New Wi-Fi':''):step<5?'Step '+step+' of 4':'';$('back').style.visibility=step>1&&step<5?'visible':'hidden';
+$('next').textContent=step==4||reopen&&step==1?'Save and restart':'Next';$('nav').classList.toggle('hide',step==5)}
+function go(d){if(d>0&&!check())return;if(d>0&&(step==4||reopen))return save();step+=d;show()}
+function save(){var f=new FormData($('f')),b=new URLSearchParams(),keys=['wifi_ssid','wifi_pass','mode','web_pass'],
+h={'Content-Type':'application/x-www-form-urlencoded','X-Coffee-Panel':'1'};
+if(reopen){keys=['wifi_ssid','wifi_pass'];h.Authorization='Basic '+btoa(unescape(encodeURIComponent('panel:'+$('cur_pass').value)))}
+else keys=keys.concat(mode()=='1'?['ha_url','ha_token']:['dev_host','dev_key']);keys.forEach(function(k){b.append(k,f.get(k)||'')});
+step=5;show();fetch('/api/setup',{method:'POST',headers:h,body:b.toString()})
+.then(function(r){return r.json()}).then(function(j){if(j.ok){$('done').textContent='Saved';
+$('donetxt').textContent='The panel restarts and joins '+f.get('wifi_ssid')+'. Its screen shows the address of the web settings.'}
+else{step=1;show();$('err').textContent=j.error||'Not saved.'}}).catch(function(){step=reopen?1:4;show();$('err').textContent='The panel did not answer: try again.'})}
+document.querySelectorAll('input[name=mode]').forEach(function(r){r.onchange=show});
+fetch('/api/portal').then(function(r){return r.json()}).then(function(j){reopen=!!j.reopen;
+if(reopen){document.querySelector('h1').textContent='Coffee panel: new Wi-Fi'}show()}).catch(function(){});
+show();scan();
+</script></body></html>

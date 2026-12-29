@@ -1,0 +1,96 @@
+blueprint:
+  name: "Coffee Panel: count drinks"
+  description: >-
+    Adds to the Coffee Panel counters when your machine finishes a drink: the
+    status sensor leaves "Brewing ..." or "Making Hot Water" after at least 10
+    seconds. A 2x drink counts two cups. A drink stopped earlier is not counted,
+    and neither is one interrupted by the machine going unavailable. A drink that
+    resumes after a problem (for example "Water empty") counts once, if it
+    finishes within 5 minutes of being counted and the machine was not Idle or
+    Off in between.
+    Needs the coffee_panel.yaml package and the machine's English (en_US)
+    status strings.
+  domain: automation
+  homeassistant:
+    min_version: "2024.10.0"
+  source_url: https://github.com/laurentiugrama/philips-coffee-panel/blob/main/homeassistant/blueprints/automation/coffee_panel_count_drinks.yaml
+  input:
+    status_sensor:
+      name: Machine status sensor
+      description: The status text sensor of your coffee machine.
+      selector:
+        entity:
+          domain: sensor
+
+mode: queued
+max: 10
+
+triggers:
+  - trigger: state
+    entity_id: !input status_sensor
+    # "to: null" means state changes only, not attribute changes
+    to:
+
+variables:
+  brewing_states:
+    "Brewing Espresso": ["espresso", 1]
+    "Brewing 2x Espresso": ["espresso", 2]
+    "Brewing Coffee": ["coffee", 1]
+    "Brewing 2x Coffee": ["coffee", 2]
+    "Brewing Americano": ["americano", 1]
+    "Brewing 2x Americano": ["americano", 2]
+    "Brewing Cappuccino": ["cappuccino", 1]
+    "Brewing Latte Macchiato": ["latte_macchiato", 1]
+    "Making Hot Water": ["hot_water", 1]
+
+# No delays or waits here: queued runs must finish at once, in order.
+actions:
+  - if:
+      - condition: template
+        value_template: >-
+          {{ trigger.from_state is not none and trigger.to_state is not none
+             and trigger.from_state.state in brewing_states
+             and trigger.to_state.state not in brewing_states
+             and trigger.to_state.state not in ['unavailable', 'unknown']
+             and (trigger.to_state.last_changed
+                  - trigger.from_state.last_changed).total_seconds() >= 10 }}
+      # Not already counted: a different drink, or more than 5 minutes ago.
+      - condition: template
+        value_template: >-
+          {{ states('input_text.coffee_panel_last_counted') != trigger.from_state.state
+             or now().timestamp()
+                - (state_attr('input_datetime.coffee_panel_last_counted_at', 'timestamp') or 0)
+                >= 300 }}
+    then:
+      - variables:
+          drink: "{{ brewing_states[trigger.from_state.state][0] }}"
+          cups: "{{ brewing_states[trigger.from_state.state][1] }}"
+      - action: input_text.set_value
+        target:
+          entity_id: input_text.coffee_panel_last_counted
+        data:
+          value: "{{ trigger.from_state.state }}"
+      - action: input_datetime.set_datetime
+        target:
+          entity_id: input_datetime.coffee_panel_last_counted_at
+        data:
+          timestamp: "{{ now().timestamp() }}"
+      - repeat:
+          count: "{{ cups }}"
+          sequence:
+            - action: counter.increment
+              target:
+                entity_id: "counter.coffee_panel_{{ drink }}_total"
+  # The drink is over: the next one counts, whatever it is. Leaving Idle or Off
+  # clears it too, in case the change to Idle or Off was missed (e.g. during a reload).
+  - if:
+      - condition: template
+        value_template: >-
+          {{ (trigger.to_state is not none and trigger.to_state.state in ['Idle', 'Off'])
+             or (trigger.from_state is not none and trigger.from_state.state in ['Idle', 'Off']) }}
+    then:
+      - action: input_text.set_value
+        target:
+          entity_id: input_text.coffee_panel_last_counted
+        data:
+          value: ""

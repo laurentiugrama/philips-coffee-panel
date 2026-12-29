@@ -1,0 +1,25 @@
+# Throwaway test instance. No default_config: it would scan the LAN.
+homeassistant:
+  name: Coffee Panel Test
+  packages: !include_dir_named packages
+
+http:
+  server_host: !env_var TEST_HA_HOST 127.0.0.1
+  server_port: 8124
+
+onboarding:
+auth:
+api:
+websocket_api:
+config:
+recorder:
+  commit_interval: 1
+history:
+
+automation:
+  - id: coffee_panel_count_drinks
+    alias: Coffee panel - count drinks
+    use_blueprint:
+      path: coffee_panel/coffee_panel_count_drinks.yaml
+      input:
+        status_sensor: sensor.philips_coffee_status

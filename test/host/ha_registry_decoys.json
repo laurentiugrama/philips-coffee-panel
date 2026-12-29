@@ -1,0 +1,154 @@
+{
+ "entities": [
+  {
+   "ei": "sensor.printer_status",
+   "di": "dev_0",
+   "pl": "esphome"
+  },
+  {
+   "ei": "button.printer_restart",
+   "di": "dev_0",
+   "pl": "esphome"
+  },
+  {
+   "ei": "sensor.ups_status",
+   "di": "dev_1",
+   "pl": "esphome"
+  },
+  {
+   "ei": "button.ups_restart",
+   "di": "dev_1",
+   "pl": "esphome"
+  },
+  {
+   "ei": "sensor.washer_status",
+   "di": "dev_2",
+   "pl": "esphome"
+  },
+  {
+   "ei": "button.washer_restart",
+   "di": "dev_2",
+   "pl": "esphome"
+  },
+  {
+   "ei": "sensor.dryer_status",
+   "di": "dev_3",
+   "pl": "esphome"
+  },
+  {
+   "ei": "button.dryer_restart",
+   "di": "dev_3",
+   "pl": "esphome"
+  },
+  {
+   "ei": "sensor.octoprint_status",
+   "di": "dev_4",
+   "pl": "esphome"
+  },
+  {
+   "ei": "button.octoprint_restart",
+   "di": "dev_4",
+   "pl": "esphome"
+  },
+  {
+   "ei": "sensor.z2m_bridge_status",
+   "di": "dev_5",
+   "pl": "esphome"
+  },
+  {
+   "ei": "button.z2m_bridge_restart",
+   "di": "dev_5",
+   "pl": "esphome"
+  },
+  {
+   "ei": "sensor.alarm_status",
+   "di": "dev_6",
+   "pl": "esphome"
+  },
+  {
+   "ei": "button.alarm_restart",
+   "di": "dev_6",
+   "pl": "esphome"
+  },
+  {
+   "ei": "sensor.dishwasher_status",
+   "di": "dev_7",
+   "pl": "esphome"
+  },
+  {
+   "ei": "button.dishwasher_restart",
+   "di": "dev_7",
+   "pl": "esphome"
+  },
+  {
+   "ei": "sensor.router_status",
+   "di": "dev_8",
+   "pl": "esphome"
+  },
+  {
+   "ei": "button.router_restart",
+   "di": "dev_8",
+   "pl": "esphome"
+  },
+  {
+   "ei": "sensor.solar_status",
+   "di": "dev_9",
+   "pl": "esphome"
+  },
+  {
+   "ei": "button.solar_restart",
+   "di": "dev_9",
+   "pl": "esphome"
+  },
+  {
+   "ei": "sensor.alpha_status",
+   "di": "dev_alpha",
+   "pl": "template"
+  },
+  {
+   "ei": "switch.alpha_power",
+   "di": "dev_alpha",
+   "pl": "template"
+  },
+  {
+   "ei": "button.alpha_play_pause",
+   "di": "dev_alpha",
+   "pl": "template"
+  },
+  {
+   "ei": "button.alpha_make_espresso",
+   "di": "dev_alpha",
+   "pl": "template"
+  },
+  {
+   "ei": "button.alpha_make_coffee",
+   "di": "dev_alpha",
+   "pl": "template"
+  },
+  {
+   "ei": "sensor.omega_status",
+   "di": "dev_omega",
+   "pl": "esphome"
+  },
+  {
+   "ei": "switch.omega_power",
+   "di": "dev_omega",
+   "pl": "esphome"
+  },
+  {
+   "ei": "button.omega_play_pause",
+   "di": "dev_omega",
+   "pl": "esphome"
+  },
+  {
+   "ei": "button.omega_make_espresso",
+   "di": "dev_omega",
+   "pl": "esphome"
+  },
+  {
+   "ei": "button.omega_make_coffee",
+   "di": "dev_omega",
+   "pl": "esphome"
+  }
+ ]
+}

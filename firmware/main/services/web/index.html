@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Coffee panel settings</title>
+<style>
+body{font:15px/1.4 system-ui,sans-serif;margin:0;background:#1b1714;color:#f3ece4}
+main{max-width:720px;margin:0 auto;padding:12px 16px 48px}
+h1{font-size:22px;margin:12px 0}h2{font-size:17px;margin:0 0 8px}
+.card{background:#2a241f;border-radius:12px;padding:14px 16px;margin:12px 0}
+label{display:block;margin:10px 0 3px;color:#cbbfb3;font-size:13px}
+input,select,button{font:inherit;width:100%;box-sizing:border-box;padding:8px 10px;border-radius:8px;border:1px solid #4a4038;background:#15110e;color:inherit}
+input[type=checkbox]{width:auto;margin-right:8px}
+button{background:#c8874a;border:0;color:#1b1714;font-weight:600;cursor:pointer;margin-top:12px}
+button.ghost{background:transparent;color:#c8874a;border:1px solid #c8874a}button.bad{background:#a5453a;color:#fff}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:0 8px}
+@media(max-width:520px){.g2,.g4{grid-template-columns:1fr}}
+.muted{color:#9d9186;font-size:13px}.kv{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;font-size:14px}
+.kv span:nth-child(odd){color:#9d9186}.hide{display:none}
+#bar{position:sticky;bottom:0;background:#1b1714;padding:8px 0;display:flex;gap:12px;align-items:center}
+#bar button{width:auto;padding:10px 24px;margin:0}#msg{flex:1}.ok{color:#9fd39a}.err{color:#ff8a7a}
+progress{width:100%;margin-top:8px}
+</style></head><body><main>
+<h1>Coffee panel</h1>
+<form id="f" onsubmit="return false" autocomplete="off">
+<section class="card"><h2>Status</h2><div class="kv" id="info"><span>Loading…</span></div>
+<p class="muted hide" id="pkg">Counts are kept on this panel only, and a factory reset loses them. Install the Home Assistant package for shared history: see <a href="https://github.com/laurentiugrama/philips-coffee-panel/blob/main/docs/home-assistant.md">Home Assistant mode</a>.</p></section>
+
+<section class="card"><h2>Connection</h2>
+<div class="g2"><div><label for="wifi_ssid">Wi-Fi name</label><input id="wifi_ssid" name="wifi_ssid" maxlength="32"></div>
+<div><label for="wifi_pass">Wi-Fi password</label><input id="wifi_pass" name="wifi_pass" type="password" maxlength="64" data-secret></div></div>
+<label for="mode">Mode</label><select id="mode" name="mode"><option value="1">Home Assistant</option><option value="2">Direct (ESPHome API)</option></select>
+<div id="m1"><label for="ha_url">Home Assistant address</label><input id="ha_url" name="ha_url" maxlength="159" placeholder="http://homeassistant.local:8123">
+<label for="ha_token">Access token</label><input id="ha_token" name="ha_token" type="password" maxlength="255" data-secret></div>
+<div id="m2"><div class="g2"><div><label for="dev_host">Machine address</label><input id="dev_host" name="dev_host" maxlength="63"></div>
+<div><label for="dev_key">API encryption key</label><input id="dev_key" name="dev_key" type="password" maxlength="47" data-secret></div></div></div>
+<label for="hostname">Panel name on the network (&lt;name&gt;.local)</label><input id="hostname" name="hostname" maxlength="31" pattern="[a-z0-9][a-z0-9-]*">
+<p class="muted">Secrets are never shown: leave a field empty to keep it. Changes here restart the panel.</p></section>
+
+<section class="card"><h2>Machine entities</h2><p class="muted" id="maphelp"></p><div class="g2" id="map"></div></section>
+
+<section class="card"><h2>Home tiles</h2><div class="g4" id="tiles"></div><p class="muted">Default: the first four drinks the machine has.</p></section>
+
+<section class="card"><h2>Maintenance intervals</h2><div class="g4">
+<div><label for="grease_days">Grease, days</label><input id="grease_days" name="grease_days" type="number" min="1" max="365"></div>
+<div><label for="grease_days_heavy">Grease, heavy use</label><input id="grease_days_heavy" name="grease_days_heavy" type="number" min="1" max="365"></div>
+<div><label for="aqua_days">AquaClean, days</label><input id="aqua_days" name="aqua_days" type="number" min="1" max="365"></div>
+<div><label for="aqua_cups">AquaClean, cups</label><input id="aqua_cups" name="aqua_cups" type="number" min="1" max="5000"></div></div>
+<p class="muted">Heavy use: more than 10 cups a day this month.</p></section>
+
+<section class="card"><h2>Display</h2><div class="g4">
+<div><label for="bright">Brightness, %</label><input id="bright" name="bright" type="number" min="1" max="100"></div>
+<div><label for="dim_s">Dim after, s</label><input id="dim_s" name="dim_s" type="number" min="0" max="3600"></div>
+<div><label for="off_s">Off after, s</label><input id="off_s" name="off_s" type="number" min="0" max="36000"></div></div>
+<p class="muted">Dim and off: 0 = never.</p></section>
+
+<section class="card"><h2>Time zone</h2><div class="g2">
+<div><label for="tzp">Region</label><select id="tzp"></select></div>
+<div><label for="tz">POSIX TZ string</label><input id="tz" name="tz" maxlength="47"></div></div></section>
+
+<section class="card"><h2>Machine controls</h2>
+<label><input type="checkbox" id="controls">Drinks, power, Stop and "maintenance done" from the panel</label>
+<p class="muted" id="lock"></p></section>
+
+<section class="card"><h2>Settings password</h2>
+<div class="g2"><div><label for="web_pass">New password</label><input id="web_pass" name="web_pass" type="password" minlength="8" maxlength="32" autocomplete="new-password" data-secret></div>
+<div><label for="web_pass2">Repeat</label><input id="web_pass2" type="password" maxlength="32" autocomplete="new-password"></div></div></section>
+
+<div id="bar"><button type="button" onclick="save()">Save</button><span id="msg"></span></div>
+</form>
+
+<section class="card"><h2>Firmware update</h2><input type="file" id="fw" accept=".bin">
+<button type="button" onclick="upload()">Upload and restart</button><progress id="prog" value="0" max="100" class="hide"></progress>
+<p class="muted" id="fwmsg">A build that cannot reach its network within 90 s goes back to the previous one.</p></section>
+
+<section class="card"><h2>Diagnostics</h2><p><a href="/status" style="color:#c8874a">Status (JSON)</a> · <a href="/version" style="color:#c8874a">Version</a></p>
+<div class="g2"><button type="button" class="ghost" onclick="post('/api/restart','')">Restart</button>
+<button type="button" class="bad" onclick="reset()">Factory reset</button></div></section>
+</main>
+<script>
+var $=function(i){return document.getElementById(i)},S={},DR=['Espresso','Coffee','Americano','Cappuccino','Latte macchiato','Hot water'];
+var TZ=[['UTC','UTC0'],['London, Lisbon','GMT0BST,M3.5.0/1,M10.5.0'],['Central Europe','CET-1CEST,M3.5.0,M10.5.0/3'],
+['Eastern Europe','EET-2EEST,M3.5.0/3,M10.5.0/4'],['Moscow, Istanbul','MSK-3'],['India','IST-5:30'],['China, Singapore','CST-8'],
+['Japan','JST-9'],['Sydney, Melbourne','AEST-10AEDT,M10.1.0,M4.1.0/3'],['New Zealand','NZST-12NZDT,M9.5.0,M4.1.0/3'],
+['US Eastern','EST5EDT,M3.2.0,M11.1.0'],['US Central','CST6CDT,M3.2.0,M11.1.0'],['US Mountain','MST7MDT,M3.2.0,M11.1.0'],
+['Arizona','MST7'],['US Pacific','PST8PDT,M3.2.0,M11.1.0'],['Brazil (São Paulo)','<-03>3'],['Other','']];
+var ROLE={status:'Status sensor',power:'Power switch',play_pause:'Play/Pause (Stop)'};
+function msg(t,c){$('msg').textContent=t;$('msg').className=c||''}
+function j(u){return fetch(u).then(function(r){if(!r.ok)throw r.status;return r.json()})}
+function opt(s,v,t){var o=document.createElement('option');o.value=v;o.textContent=t;s.appendChild(o);return o}
+function info(){j('/api/info').then(function(i){var h=Math.floor(i.uptime_s/3600),m=Math.floor(i.uptime_s%3600/60),r=[
+['Build',i.build],['Up',h+' h '+m+' min'],['Backend',i.backend],['Home Assistant',i.ha_connected?'connected':(i.ha_error||'not connected')],
+['Wi-Fi',i.wifi_up?((i.rssi||'')+' dBm'):'down'],['Free RAM',Math.round(i.free_internal/1024)+' KB internal (block '+Math.round(i.largest_internal/1024)+' KB), '+Math.round(i.free_psram/1024)+' KB PSRAM'],
+['History',i.history=='home_assistant'?'Home Assistant':'kept on the panel'],
+['Web settings',i.web_on_demand?'on demand (15 min from the panel)':'always on']];
+$('pkg').classList.toggle('hide',!(i.backend=='ha'&&i.history=='panel'));
+$('info').innerHTML='';r.forEach(function(x){var a=document.createElement('span'),b=document.createElement('span');a.textContent=x[0];b.textContent=x[1];$('info').appendChild(a);$('info').appendChild(b)})}).catch(function(){})}
+function modes(){var m=$('mode').value;$('m1').classList.toggle('hide',m!='1');$('m2').classList.toggle('hide',m!='2')}
+function load(){j('/api/settings').then(function(s){S=s;
+['wifi_ssid','ha_url','dev_host','hostname','grease_days','grease_days_heavy','aqua_days','aqua_cups','bright','dim_s','off_s','tz'].forEach(function(k){$(k).value=s[k]});
+['wifi_pass','ha_token','dev_key','web_pass'].forEach(function(k){$(k).value='';$(k).placeholder=s[k]});
+$('mode').value=s.mode||1;modes();$('controls').checked=s.controls;$('controls').disabled=s.controls_locked;
+$('lock').textContent=s.controls_locked?'Locked off by this build (panel.conf CONTROLS=0).':'';
+$('tzp').innerHTML='';var hit=false;TZ.forEach(function(t){var o=opt($('tzp'),t[1],t[0]);if(t[1]==s.tz){o.selected=true;hit=true}});if(!hit)$('tzp').value='';
+var t=$('tiles');t.innerHTML='';for(var i=0;i<4;i++){var d=document.createElement('div'),l=document.createElement('label'),x=document.createElement('select');
+l.textContent='Tile '+(i+1);x.name='tile'+i;opt(x,-1,'(default)');DR.forEach(function(n,k){opt(x,k,n)});x.value=s.tiles[i];d.appendChild(l);d.appendChild(x);t.appendChild(d)}
+return j('/api/discovery')}).then(mapping).catch(function(e){msg('Could not load the settings ('+e+')','err')})}
+function label(k){return ROLE[k]||k.replace(/^make_/,'Make ').replace(/^select_/,'Select ').replace(/_/g,' ')}
+function mapping(d){var m=$('map'),ents=d.entities||[];m.innerHTML='';
+$('maphelp').textContent=ents.length?'Found on the machine. "(default)" uses the component\'s own name.':'Nothing discovered: leave empty for the defaults, or type the entity id (Home Assistant) or object id (direct).';
+(d.roles||[]).forEach(function(r){var v=S.map[r.key]||'',w=document.createElement('div'),l=document.createElement('label'),x;
+l.textContent=label(r.key);w.appendChild(l);
+var c=ents.filter(function(e){return !r.domain||e.domain==r.domain});
+if(c.length){x=document.createElement('select');opt(x,'','(default)'+(r.current?': '+r.current:''));
+c.forEach(function(e){opt(x,e.id,(e.name||e.id)+' ('+e.id+')')});if(v&&!c.some(function(e){return e.id==v}))opt(x,v,v);x.value=v}
+else{x=document.createElement('input');x.maxLength=63;x.placeholder=r.current||r.key;x.value=v}
+x.name='map_'+r.key;w.appendChild(x);m.appendChild(w)})}
+function post(u,b){return fetch(u,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded','X-Coffee-Panel':'1'},body:b}).then(function(r){return r.json()}).then(function(x){
+if(x.ok&&x.restart){msg('Saved. Restarting…','ok');setTimeout(function(){location.reload()},15000)}else if(x.ok)msg('Saved.','ok');else msg(x.error||'Not saved','err');return x})}
+function save(){if($('web_pass').value!=$('web_pass2').value)return msg('The passwords differ.','err');
+if($('web_pass').value&&$('web_pass').value.length<8)return msg('The password needs at least 8 characters.','err');
+var b=new URLSearchParams(new FormData($('f')));if(!$('controls').disabled)b.set('controls',$('controls').checked?'1':'0');
+post('/api/settings',b.toString()).then(function(x){if(x.ok&&!x.restart)load()})}
+function upload(){var f=$('fw').files[0];if(!f)return;var x=new XMLHttpRequest();$('prog').classList.remove('hide');
+x.upload.onprogress=function(e){$('prog').value=e.loaded*100/e.total};x.onload=function(){$('fwmsg').textContent=x.status==200?'Written. The panel restarts with the new build.':'Failed: '+x.responseText};
+x.onerror=function(){$('fwmsg').textContent='Upload interrupted.'};x.open('POST','/ota');x.setRequestHeader('X-Coffee-Panel','1');x.send(f)}
+function reset(){if(confirm('Erase all settings? The panel restarts into its setup portal.'))post('/api/factory_reset','confirm=reset')}
+$('mode').onchange=modes;$('tzp').onchange=function(){if($('tzp').value)$('tz').value=$('tzp').value};
+load();info();setInterval(info,10000);
+</script></body></html>

@@ -1,0 +1,224 @@
+# Coffee Panel: Home Assistant package.
+#
+# Needs Home Assistant 2024.10 or newer (tested with 2026.12).
+# Needs the ESPHome component's English (en_US) status strings. With another
+# language the drinks are not counted.
+#
+# Install:
+#  1. Copy this file to <config>/packages/ and add to configuration.yaml:
+#
+#       homeassistant:
+#         packages: !include_dir_named packages
+#
+#  2. Copy blueprints/automation/coffee_panel_count_drinks.yaml to
+#     <config>/blueprints/automation/coffee_panel/
+#  3. Restart Home Assistant.
+#  4. Create an automation from the blueprint "Coffee Panel: count drinks" and
+#     pick your machine's status sensor. Create only one.
+#  5. Set your real last maintenance dates (the input_datetime.coffee_panel_*_last
+#     helpers). Until you do, Home Assistant shows the install day.
+#
+# The entity ids below are what the panel reads. Do not rename them.
+
+counter:
+  coffee_panel_espresso_total:
+    name: Coffee panel espresso counter
+    icon: mdi:coffee
+    restore: true
+  coffee_panel_coffee_total:
+    name: Coffee panel coffee counter
+    icon: mdi:coffee-outline
+    restore: true
+  coffee_panel_americano_total:
+    name: Coffee panel americano counter
+    icon: mdi:coffee-outline
+    restore: true
+  coffee_panel_cappuccino_total:
+    name: Coffee panel cappuccino counter
+    icon: mdi:coffee-maker-outline
+    restore: true
+  coffee_panel_latte_macchiato_total:
+    name: Coffee panel latte macchiato counter
+    icon: mdi:glass-mug-variant
+    restore: true
+  coffee_panel_hot_water_total:
+    name: Coffee panel hot water counter
+    icon: mdi:kettle-steam
+    restore: true
+
+# Mirrors of the counters with a state class, so Home Assistant keeps long-term
+# statistics for them (the panel's history chart reads those).
+template:
+  - sensor:
+      - name: Coffee panel espresso total
+        unique_id: coffee_panel_espresso_total
+        icon: mdi:coffee
+        unit_of_measurement: cups
+        state_class: total_increasing
+        state: "{{ states('counter.coffee_panel_espresso_total') }}"
+        availability: "{{ has_value('counter.coffee_panel_espresso_total') }}"
+      - name: Coffee panel coffee total
+        unique_id: coffee_panel_coffee_total
+        icon: mdi:coffee-outline
+        unit_of_measurement: cups
+        state_class: total_increasing
+        state: "{{ states('counter.coffee_panel_coffee_total') }}"
+        availability: "{{ has_value('counter.coffee_panel_coffee_total') }}"
+      - name: Coffee panel americano total
+        unique_id: coffee_panel_americano_total
+        icon: mdi:coffee-outline
+        unit_of_measurement: cups
+        state_class: total_increasing
+        state: "{{ states('counter.coffee_panel_americano_total') }}"
+        availability: "{{ has_value('counter.coffee_panel_americano_total') }}"
+      - name: Coffee panel cappuccino total
+        unique_id: coffee_panel_cappuccino_total
+        icon: mdi:coffee-maker-outline
+        unit_of_measurement: cups
+        state_class: total_increasing
+        state: "{{ states('counter.coffee_panel_cappuccino_total') }}"
+        availability: "{{ has_value('counter.coffee_panel_cappuccino_total') }}"
+      - name: Coffee panel latte macchiato total
+        unique_id: coffee_panel_latte_macchiato_total
+        icon: mdi:glass-mug-variant
+        unit_of_measurement: cups
+        state_class: total_increasing
+        state: "{{ states('counter.coffee_panel_latte_macchiato_total') }}"
+        availability: "{{ has_value('counter.coffee_panel_latte_macchiato_total') }}"
+      - name: Coffee panel hot water total
+        unique_id: coffee_panel_hot_water_total
+        icon: mdi:kettle-steam
+        unit_of_measurement: cups
+        state_class: total_increasing
+        state: "{{ states('counter.coffee_panel_hot_water_total') }}"
+        availability: "{{ has_value('counter.coffee_panel_hot_water_total') }}"
+      # A 2x drink adds two to its counter, so this is the number of cups.
+      - name: Coffee panel cups total
+        unique_id: coffee_panel_cups_total
+        icon: mdi:counter
+        unit_of_measurement: cups
+        state_class: total_increasing
+        state: >-
+          {{ [
+              'counter.coffee_panel_espresso_total',
+              'counter.coffee_panel_coffee_total',
+              'counter.coffee_panel_americano_total',
+              'counter.coffee_panel_cappuccino_total',
+              'counter.coffee_panel_latte_macchiato_total',
+              'counter.coffee_panel_hot_water_total',
+            ] | map('states') | map('int') | sum }}
+        availability: >-
+          {{ [
+              'counter.coffee_panel_espresso_total',
+              'counter.coffee_panel_coffee_total',
+              'counter.coffee_panel_americano_total',
+              'counter.coffee_panel_cappuccino_total',
+              'counter.coffee_panel_latte_macchiato_total',
+              'counter.coffee_panel_hot_water_total',
+            ] | select('has_value') | list | count == 6 }}
+
+utility_meter:
+  coffee_panel_espresso_today:
+    name: Coffee panel espresso today
+    unique_id: coffee_panel_espresso_today
+    source: sensor.coffee_panel_espresso_total
+    cycle: daily
+  coffee_panel_espresso_month:
+    name: Coffee panel espresso month
+    unique_id: coffee_panel_espresso_month
+    source: sensor.coffee_panel_espresso_total
+    cycle: monthly
+  coffee_panel_coffee_today:
+    name: Coffee panel coffee today
+    unique_id: coffee_panel_coffee_today
+    source: sensor.coffee_panel_coffee_total
+    cycle: daily
+  coffee_panel_coffee_month:
+    name: Coffee panel coffee month
+    unique_id: coffee_panel_coffee_month
+    source: sensor.coffee_panel_coffee_total
+    cycle: monthly
+  coffee_panel_americano_today:
+    name: Coffee panel americano today
+    unique_id: coffee_panel_americano_today
+    source: sensor.coffee_panel_americano_total
+    cycle: daily
+  coffee_panel_americano_month:
+    name: Coffee panel americano month
+    unique_id: coffee_panel_americano_month
+    source: sensor.coffee_panel_americano_total
+    cycle: monthly
+  coffee_panel_cappuccino_today:
+    name: Coffee panel cappuccino today
+    unique_id: coffee_panel_cappuccino_today
+    source: sensor.coffee_panel_cappuccino_total
+    cycle: daily
+  coffee_panel_cappuccino_month:
+    name: Coffee panel cappuccino month
+    unique_id: coffee_panel_cappuccino_month
+    source: sensor.coffee_panel_cappuccino_total
+    cycle: monthly
+  coffee_panel_latte_macchiato_today:
+    name: Coffee panel latte macchiato today
+    unique_id: coffee_panel_latte_macchiato_today
+    source: sensor.coffee_panel_latte_macchiato_total
+    cycle: daily
+  coffee_panel_latte_macchiato_month:
+    name: Coffee panel latte macchiato month
+    unique_id: coffee_panel_latte_macchiato_month
+    source: sensor.coffee_panel_latte_macchiato_total
+    cycle: monthly
+  coffee_panel_hot_water_today:
+    name: Coffee panel hot water today
+    unique_id: coffee_panel_hot_water_today
+    source: sensor.coffee_panel_hot_water_total
+    cycle: daily
+  coffee_panel_hot_water_month:
+    name: Coffee panel hot water month
+    unique_id: coffee_panel_hot_water_month
+    source: sensor.coffee_panel_hot_water_total
+    cycle: monthly
+
+# Maintenance: written by the panel when you confirm a task.
+input_datetime:
+  # Used by the blueprint: when it last counted a drink.
+  coffee_panel_last_counted_at:
+    name: Coffee panel last counted at
+    has_date: true
+    has_time: true
+  coffee_panel_grease_last:
+    name: Coffee panel last brew group lubrication
+    has_date: true
+    has_time: true
+  coffee_panel_aquaclean_last:
+    name: Coffee panel last AquaClean filter change
+    has_date: true
+    has_time: true
+  coffee_panel_descale_last:
+    name: Coffee panel last descaling
+    has_date: true
+    has_time: true
+
+# Cup total at the time of the last task.
+input_number:
+  coffee_panel_grease_cups:
+    name: Coffee panel cups at last brew group lubrication
+    min: 0
+    max: 100000
+    step: 1
+    mode: box
+    icon: mdi:counter
+  coffee_panel_aquaclean_cups:
+    name: Coffee panel cups at last AquaClean filter change
+    min: 0
+    max: 100000
+    step: 1
+    mode: box
+    icon: mdi:counter
+
+# Used by the blueprint: the brewing status it last counted, empty once the
+# machine has been Idle or Off. Stops a resumed drink from counting twice.
+input_text:
+  coffee_panel_last_counted:
+    name: Coffee panel last counted
+    max: 100
