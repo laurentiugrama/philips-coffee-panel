@@ -8,10 +8,58 @@ Pick a drink on a 3.5 inch touch screen, watch it brew, and keep an eye on drink
 panel works with Home Assistant. A Direct mode without Home Assistant, talking to the machine itself, is
 **experimental**.
 
-> This is an unofficial community project. It is not affiliated with, endorsed by, or supported by Philips.
-> The panel starts real drinks on your machine. Use it at your own risk.
+<p align="center"><img src="docs/images/panel-home.png" width="480" alt="Home screen: drink tiles, today and month counts, next maintenance"></p>
 
-Screenshots: to be added.
+## From setup to your first coffee
+
+The screenshots below are taken from the panel itself (480 x 320) and from a phone or a computer. The panel ones
+were made in demo mode, so the numbers are sample data.
+
+### 1. Set it up from your phone
+
+On first start the panel shows how to connect. Scan the code to join the panel's own Wi-Fi network; the setup page
+opens by itself. Pick your home Wi-Fi, choose Home Assistant (or Direct), and save. The panel restarts and joins
+your network.
+
+| On the panel | On your phone |
+|---|---|
+| <img src="docs/images/panel-setup.png" width="420" alt="Setup screen with a QR code to join the panel's Wi-Fi"> | <img src="docs/images/web-setup-portal.png" width="260" alt="Setup page on a phone: pick the Wi-Fi network"> |
+
+### 2. Pick a drink
+
+Home shows a tile for each drink your machine makes. Tap one, and the panel asks before it sends anything to the
+machine. A machine without milk drinks gets bigger tiles for the drinks it has.
+
+| Home | Confirmation |
+|---|---|
+| <img src="docs/images/panel-home.png" width="420" alt="Home screen with four drink tiles"> | <img src="docs/images/panel-confirm.png" width="420" alt="Confirmation: is the cup in place?"> |
+| **Machine with two drinks** | |
+| <img src="docs/images/panel-home-two-drinks.png" width="420" alt="Home screen with two large drink tiles"> | |
+
+### 3. Watch it brew
+
+The brewing screen follows the drink, also when it was started with the machine's own buttons. Stop asks for
+confirmation too.
+
+<img src="docs/images/panel-brewing.png" width="420" alt="Brewing screen with progress ring, timer and Stop">
+
+### 4. Statistics and maintenance
+
+Swipe left on Home, or tap the service card: drinks per day, month or year, and when the brew group needs grease,
+the AquaClean filter a change, or the machine a descale.
+
+<img src="docs/images/panel-stats.png" width="420" alt="Consumption chart and maintenance reminders">
+
+### 5. Settings: on the panel or in a browser
+
+Long-press the status text ("Ready") for brightness, screen sleep, the machine controls switch, demo mode and a
+code that opens the web settings. In the browser you change the connection, map the machine's entities, choose the Home tiles and
+set the maintenance intervals. Secrets are never shown back. (The panel in the screenshot was built with
+`CONTROLS=0`, so its machine controls are locked off; a default build has them on.)
+
+| On the panel | In a browser |
+|---|---|
+| <img src="docs/images/panel-settings.png" width="420" alt="Settings on the panel"> | <img src="docs/images/web-settings.png" width="420" alt="Web settings page: status, connection, machine entities"> |
 
 ## Features
 
