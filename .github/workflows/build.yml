@@ -41,7 +41,9 @@ jobs:
         run: |
           git clone --depth 1 --branch v3.6.8 --recurse-submodules https://github.com/Mbed-TLS/mbedtls.git /tmp/mbedtls
           make -C /tmp/mbedtls -j"$(nproc)" lib
-          make -C /tmp/mbedtls install DESTDIR="$HOME/mbedtls"
+          mkdir -p "$HOME/mbedtls/lib"
+          cp -r /tmp/mbedtls/include "$HOME/mbedtls/"
+          cp /tmp/mbedtls/library/*.a "$HOME/mbedtls/lib/"
       # After the build: the tests use the cJSON that ships with the ESP-IDF package.
       - name: Host tests
         run: MBEDTLS_DIR="$HOME/mbedtls" bash tools/test_host.sh
