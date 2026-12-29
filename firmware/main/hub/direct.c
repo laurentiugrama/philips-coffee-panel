@@ -236,7 +236,7 @@ static void tick(void)
         return;
     }
     if (waiting && sv.st == MS_PROBLEM) {
-        char why[64];
+        char why[72]; /* status text (39) + the sentence (28) + NUL */
         snprintf(why, sizeof why, "%s: the drink was not started.", sv.text);
         q_fail(why);
         return;
@@ -398,7 +398,7 @@ static int dial(const char *hostport, char *err, size_t errn)
         char *end;
         long p = strtol(colon + 1, &end, 10);
         if (!colon[1] || *end || p < 1 || p > 65535) {
-            snprintf(err, errn, "bad port in %s", hostport);
+            snprintf(err, errn, "bad port in %.32s", hostport);
             return -1;
         }
         port = (int)p;
@@ -412,7 +412,7 @@ static int dial(const char *hostport, char *err, size_t errn)
         host[hl - 6] = 0;
         esp_ip4_addr_t ip = {0};
         if (mdns_query_a(host, 2000, &ip) != ESP_OK) {
-            snprintf(err, errn, "%s.local not found", host);
+            snprintf(err, errn, "%.30s.local not found", host);
             return -1;
         }
         a.sin_addr.s_addr = ip.addr;
@@ -424,7 +424,7 @@ static int dial(const char *hostport, char *err, size_t errn)
     if (!resolved) {
         struct addrinfo hints = {.ai_family = AF_INET, .ai_socktype = SOCK_STREAM}, *res = NULL;
         if (getaddrinfo(host, NULL, &hints, &res) != 0 || !res) {
-            snprintf(err, errn, "%s not found", host);
+            snprintf(err, errn, "%.32s not found", host);
             return -1;
         }
         a.sin_addr = ((struct sockaddr_in *)res->ai_addr)->sin_addr;

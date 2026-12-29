@@ -30,9 +30,21 @@ jobs:
         run: python3 tools/scrub_check.py
       - name: Build firmware
         run: pio run -d firmware
+      # Direct-mode tests link mbedTLS 3.x (ChaCha20-Poly1305, X25519); Ubuntu ships 2.28, so build 3.6 once.
+      - uses: actions/cache@v4
+        id: mbedtls
+        with:
+          path: ~/mbedtls
+          key: mbedtls-3.6.8-${{ runner.os }}
+      - name: Build mbedTLS 3.6
+        if: steps.mbedtls.outputs.cache-hit != 'true'
+        run: |
+          git clone --depth 1 --branch v3.6.8 --recurse-submodules https://github.com/Mbed-TLS/mbedtls.git /tmp/mbedtls
+          make -C /tmp/mbedtls -j"$(nproc)" lib
+          make -C /tmp/mbedtls install DESTDIR="$HOME/mbedtls"
       # After the build: the tests use the cJSON that ships with the ESP-IDF package.
       - name: Host tests
-        run: bash tools/test_host.sh
+        run: MBEDTLS_DIR="$HOME/mbedtls" bash tools/test_host.sh
       - name: Package binaries
         run: |
           mkdir -p dist

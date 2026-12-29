@@ -168,7 +168,7 @@ void hub_coffee_tick(void)
         goto out;
     }
     if (waiting && sv.st == MS_PROBLEM) {
-        char why[64];
+        char why[72]; /* status text (39) + the sentence (28) + NUL */
         snprintf(why, sizeof why, "%s: the drink was not started.", sv.text);
         q_fail(why);
         goto out;
