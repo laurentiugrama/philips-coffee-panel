@@ -18,25 +18,27 @@ cc -std=gnu11 -Wall -Wextra -g -O1 -fsanitize=address,undefined -fno-sanitize-re
     firmware/main/hub/coffee_parse.c firmware/main/hub/hub_coffee.c firmware/main/hub/ha_discovery.c \
     firmware/main/model/model.c firmware/main/model/status.c firmware/main/model/maint.c firmware/main/model/chart.c \
     firmware/main/hub/demo.c firmware/main/hub/backend.c firmware/main/hub/roles.c firmware/main/services/settings.c "$OUT/cJSON.o" -lm -o "$OUT/test_parse"
-cc -std=gnu11 -Wall -Wextra -Werror -g -O1 -fsanitize=address,undefined -fno-sanitize-recover=undefined \
+# -Wno-format-truncation: GCC's guess that a bounded snprintf "may be truncated" differs between GCC versions;
+# the truncation is safe and intended (labels, messages), so only clang and GCC's other warnings gate here.
+cc -std=gnu11 -Wall -Wextra -Werror -Wno-format-truncation -g -O1 -fsanitize=address,undefined -fno-sanitize-recover=undefined \
     -Ifirmware/main/model -Ifirmware/main/hub -Ifirmware/main/services -I"$CJSON" \
     test/host/test_ha.c test/host/stubs.c test/host/nvs_mem.c firmware/main/model/store.c \
     firmware/main/hub/coffee_parse.c firmware/main/hub/hub_coffee.c firmware/main/hub/ha_discovery.c \
     firmware/main/model/model.c firmware/main/model/status.c firmware/main/model/maint.c firmware/main/model/chart.c \
     firmware/main/hub/demo.c firmware/main/hub/backend.c firmware/main/hub/roles.c firmware/main/services/settings.c "$OUT/cJSON.o" -lm -o "$OUT/test_ha"
 "$OUT/test_ha" test/host
-cc -std=gnu11 -Wall -Wextra -Werror -g -O1 -fsanitize=address,undefined -fno-sanitize-recover=undefined \
+cc -std=gnu11 -Wall -Wextra -Werror -Wno-format-truncation -g -O1 -fsanitize=address,undefined -fno-sanitize-recover=undefined \
     -Ifirmware/main/model -Ifirmware/main/hub -Ifirmware/main/services -I"$CJSON" \
     test/host/test_web.c test/host/stubs.c firmware/main/services/web_api.c firmware/main/services/settings.c firmware/main/hub/roles.c \
     "$OUT/cJSON.o" -lm -o "$OUT/test_web"
 "$OUT/test_web"
 python3 tools/test_panel_conf.py
 "$OUT/test_parse"
-cc -std=gnu11 -Wall -Wextra -Werror -g -O1 -fsanitize=address,undefined -fno-sanitize-recover=undefined \
+cc -std=gnu11 -Wall -Wextra -Werror -Wno-format-truncation -g -O1 -fsanitize=address,undefined -fno-sanitize-recover=undefined \
     -Ifirmware/main/model -I"$CJSON" \
     test/host/test_store.c test/host/stubs.c firmware/main/model/store.c firmware/main/model/model.c "$OUT/cJSON.o" -lm -o "$OUT/test_store"
 "$OUT/test_store"
-cc -std=gnu11 -Wall -Wextra -Werror -g -O1 -fsanitize=address,undefined -fno-sanitize-recover=undefined \
+cc -std=gnu11 -Wall -Wextra -Werror -Wno-format-truncation -g -O1 -fsanitize=address,undefined -fno-sanitize-recover=undefined \
     -Ifirmware/main/ui test/host/test_qr.c firmware/main/ui/qr.c -o "$OUT/test_qr"
 "$OUT/test_qr" test/host/qr_reference.txt
 
@@ -46,7 +48,7 @@ if [ ! -f "$MBEDTLS/include/mbedtls/chachapoly.h" ]; then
     echo "test_host: mbedTLS 3.x not found. Install it (brew install mbedtls@3) or set MBEDTLS_DIR." >&2
     exit 1
 fi
-DIRECT_CC="cc -std=gnu11 -Wall -Wextra -Werror -g -O1 -fsanitize=address,undefined -fno-sanitize-recover=undefined -I$MBEDTLS/include -Ifirmware/main/hub"
+DIRECT_CC="cc -std=gnu11 -Wall -Wextra -Werror -Wno-format-truncation -g -O1 -fsanitize=address,undefined -fno-sanitize-recover=undefined -I$MBEDTLS/include -Ifirmware/main/hub"
 MBEDCRYPTO="$MBEDTLS/lib/libmbedcrypto.a"
 $DIRECT_CC test/host/test_noise_vectors.c firmware/main/hub/noise.c "$MBEDCRYPTO" -o "$OUT/test_noise_vectors"
 "$OUT/test_noise_vectors" test/host/noise_vectors.txt

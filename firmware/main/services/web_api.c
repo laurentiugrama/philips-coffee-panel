@@ -303,7 +303,7 @@ static bool apply(settings_t *s, const char *body, bool locked, bool setup, bool
         }
     }
     for (int i = 0; ok && !setup && i < 4; i++) {
-        char key[8];
+        char key[16];
         long x;
         snprintf(key, sizeof key, "tile%d", i);
         if (!form_get(body, key, v, 8)) continue;
