@@ -76,8 +76,10 @@ set the maintenance intervals. Secrets are never shown back. (The panel in the s
 - A Guition **JC3248W535** board (ESP32-S3, 480 x 320). See [hardware](docs/hardware.md).
 - A Philips EP2220, EP2235, EP3243 or EP3246 machine already running the
   [ESPHome Philips Smart Coffee](https://github.com/TillFleisch/ESPHome-Philips-Smart-Coffee) component. This
-  needs a small hardware modification inside the machine, described by that project. The owner's EP2333 also runs
-  the component, although the component's model list does not name it.
+  needs a small hardware modification inside the machine, described by that project.
+- An EP2333 / EP2339 (Series 2300, LatteGo) runs the `ep2333` branch of
+  [the author's fork](https://github.com/laurentiugrama/ESPHome-Philips-Smart-Coffee/tree/ep2333) of that component, which adds the Series 2300 command set (`model: EP_2333`). Start
+  from its [EP2333 template](https://github.com/laurentiugrama/ESPHome-Philips-Smart-Coffee/blob/ep2333/templates/Philips_EP2333.yaml).
 - 2.4 GHz Wi-Fi.
 - Optional: Home Assistant.
 

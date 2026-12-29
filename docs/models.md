@@ -2,7 +2,8 @@
 
 The panel works with machines that run the
 [ESPHome Philips Smart Coffee](https://github.com/TillFleisch/ESPHome-Philips-Smart-Coffee) component. It shows
-only the drinks your machine exposes.
+only the drinks your machine exposes. The EP2333 / EP2339 (Series 2300) needs the `ep2333` branch of
+[the author's fork](https://github.com/laurentiugrama/ESPHome-Philips-Smart-Coffee/tree/ep2333), which adds that series' command set.
 
 ## Drinks per model
 
@@ -21,8 +22,9 @@ The component lists these models and sends these drink commands for each `model:
 
 The EP2220 also has a steam function, which the panel does not offer.
 
-**EP2333:** This release is tested on the owner's EP2333 (status and commands, through Home Assistant). The owner's
-EP2333 runs the component, although the component's model list does not name it.
+**EP2333:** This release is tested on the owner's EP2333 (status and commands, through Home Assistant). The
+machine runs the `ep2333` branch of [the author's fork](https://github.com/laurentiugrama/ESPHome-Philips-Smart-Coffee/tree/ep2333) (`model: EP_2333`); start from its
+[EP2333 template](https://github.com/laurentiugrama/ESPHome-Philips-Smart-Coffee/blob/ep2333/templates/Philips_EP2333.yaml).
 
 The component lists no 1200, 4300 or 5400 series model.
 

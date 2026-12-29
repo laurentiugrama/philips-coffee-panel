@@ -6,7 +6,8 @@ maintenance data.
 ## 1. Prerequisites
 
 - The machine runs the
-  [ESPHome Philips Smart Coffee](https://github.com/TillFleisch/ESPHome-Philips-Smart-Coffee) component.
+  [ESPHome Philips Smart Coffee](https://github.com/TillFleisch/ESPHome-Philips-Smart-Coffee) component (EP2333 /
+  EP2339: the `ep2333` branch of [the author's fork](https://github.com/laurentiugrama/ESPHome-Philips-Smart-Coffee/tree/ep2333)).
 - It is added to HA through the ESPHome integration.
 - The component's `language:` is `en-US` (the default).
 - It has the buttons listed in [supported models](models.md#how-drinks-are-detected).

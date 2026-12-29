@@ -37,4 +37,6 @@ The project ships no case design. Any enclosure made for the JC3248W535 should f
 
 The panel does not connect to the machine by wire. The machine needs its own ESPHome device running the
 [Philips Smart Coffee component](https://github.com/TillFleisch/ESPHome-Philips-Smart-Coffee). Follow that
-project for the parts and the wiring. Opening the machine affects its warranty.
+project for the parts and the wiring. Opening the machine affects its warranty. For an EP2333 / EP2339 (Series
+2300), use the `ep2333` branch of [the author's fork](https://github.com/laurentiugrama/ESPHome-Philips-Smart-Coffee/tree/ep2333) and its
+[EP2333 template](https://github.com/laurentiugrama/ESPHome-Philips-Smart-Coffee/blob/ep2333/templates/Philips_EP2333.yaml).
